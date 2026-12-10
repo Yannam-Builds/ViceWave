@@ -258,9 +258,12 @@ async function main() {
         patched: shared ? JSON.parse(fs.readFileSync(sharedJournal, 'utf8')).patched : {}, mods: {}};
     const moved = [], installed = [];
     try {
-        prepareName(targets[0].gameFile, targets[0].gameFile + '.spotify-radio-stage');
-        prepareWkttLogo(targets[1].gameFile, path.join(packageRoot, 'assets', 'SpotifyRadio.rgb'),
-            targets[1].gameFile + '.spotify-radio-stage');
+        // A game folder another build already patched has no targets: only the mods are installed here.
+        if (!shared) {
+            prepareName(targets[0].gameFile, targets[0].gameFile + '.spotify-radio-stage');
+            prepareWkttLogo(targets[1].gameFile, path.join(packageRoot, 'assets', 'SpotifyRadio.rgb'),
+                targets[1].gameFile + '.spotify-radio-stage');
+        }
         for (const item of targets) {
             manifest.patched[item.name] = await hash(item.gameFile + '.spotify-radio-stage');
         }
